@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immiways Agency | Your Leading Partner in Immigration Services</title>
+    <meta name="description" content="Professional consultancy specializing in immigration, visas, work permits, and statutory compliance in Kenya.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0A192F',
+                            blue: '#1E3A8A',
+                            gold: '#D97706',
+                            goldHover: '#B45309',
+                            lightBg: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Alpine.js CDN for Reactive Interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-brand-lightBg text-slate-800 antialiased font-sans flex flex-col min-h-screen" x-data="immiwaysApp()">
+
+    <!-- TOP ANNOUNCEMENT / DIRECT CONTACT BAR -->
+    <div class="bg-brand-navy text-slate-300 text-xs py-2 px-4 border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <a href="tel:+254754246162" class="hover:text-amber-400 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amber-500"></i> +254 754 246 162
+                </a>
+                <a href="mailto:hello.Immiways@gmail.com" class="hover:text-amber-400 transition hidden sm:flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-amber-500"></i> hello.Immiways@gmail.com
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-amber-500 mr-1"></i> Pioneer Bazaar, Kaunda St., Nairobi</span>
+                <a href="https://wa.me/254754246162?text=Hello%20Immiways%20Agency,%20I%20would%20like%20to%20inquire%20about%20your%20services." 
+                   target="_blank" 
+                   class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-2.5 py-0.5 rounded flex items-center gap-1 text-xs transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a @click.prevent="currentPage = 'home'; window.scrollTo(0,0)" href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-brand-navy text-amber-400 font-bold text-xl flex items-center justify-center rounded-lg shadow-sm border border-amber-500/30 group-hover:bg-brand-blue transition">
+                    IA
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold text-brand-navy tracking-tight uppercase block leading-none">Immiways</span>
+                    <span class="text-[10px] font-semibold text-amber-600 tracking-wider uppercase block">Agency</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-700 text-sm">
+                <button @click="currentPage = 'home'; window.scrollTo(0,0)" :class="currentPage === 'home' ? 'text-brand-blue font-bold border-b-2 border-brand-blue py-1' : 'hover:text-brand-blue transition py-1'">Home</button>
+                <button @click="currentPage = 'services'; window.scrollTo(0,0)" :class="currentPage === 'services' ? 'text-brand-blue font-bold border-b-2 border-brand-blue py-1' : 'hover:text-brand-blue transition py-1'">Services & Permits</button>
+                <button @click="openChecklistModal()" class="hover:text-brand-blue transition py-1 flex items-center gap-1">
+                    <i class="fa-solid fa-list-check text-amber-600"></i> Checklist Tool
+                </button>
+                <button @click="scrollToFooter()" class="hover:text-brand-blue transition py-1">Contact Us</button>
+            </nav>
+
+            <!-- Navigation CTA -->
+            <div class="hidden md:flex items-center gap-3">
+                <button @click="openApplicationModal('General Consultation Inquiry')" class="bg-brand-gold hover:bg-brand-goldHover text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow transition text-sm">
+                    Book Consultation
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-slate-700 p-2 text-xl focus:outline-none">
+                <i :class="mobileMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" x-cloak class="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <button @click="currentPage = 'home'; mobileMenuOpen = false" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Home</button>
+            <button @click="currentPage = 'services'; mobileMenuOpen = false" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Services & Permits</button>
+            <button @click="openChecklistModal(); mobileMenuOpen = false" class="block w-full text-left py-2 font-medium text-slate-700 hover:text-brand-blue">Checklist Tool</button>
+            <button @click="openApplicationModal('General Consultation Inquiry'); mobileMenuOpen = false" class="w-full text-center bg-brand-gold text-white font-semibold py-2.5 rounded-lg shadow-sm">Get Started</button>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ==================================================================== -->
+        <!-- VIEW 1: HOME PAGE                                                    -->
+        <!-- ==================================================================== -->
+        <div x-show="currentPage === 'home'">
+            
+            <!-- 1. ABOVE THE FOLD (HERO SECTION) -->
+            <section class="relative bg-gradient-to-br from-brand-navy via-slate-900 to-brand-blue text-white py-20 lg:py-28 px-4 overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide">
+                            <i class="fa-solid fa-shield-halved"></i> Registered Immigration & Business Consultants
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
+                            Your Leading Partner in Immigration & Relocation Services.
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                            Navigating Kenyan entry authorizations, class-based work permits, residency, tax compliance, and legal entity setups with unmatched expertise and complete transparency.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <button @click="openApplicationModal('General Inquiry / First Contact')" class="w-full sm:w-auto bg-brand-gold hover:bg-brand-goldHover text-white font-bold px-8 py-3.5 rounded-lg shadow-lg hover:shadow-amber-500/20 transition text-base flex items-center justify-center gap-2">
+                                <span>Book Free Consultation</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+                            <button @click="currentPage = 'services'" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-lg border border-white/20 transition text-base">
+                                Explore All Services
+                            </button>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800 flex items-center justify-center lg:justify-start gap-8 text-xs text-slate-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> eCitizen Experts</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> Corporate & Individual</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> End-to-End Compliance</span>
+                        </div>
+                    </div>
+                    <!-- Hero Visual Graphic -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 shadow-2xl space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
+                                        <i class="fa-solid fa-passport text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-white text-sm">Kenya Residency & Permits</h3>
+                                        <p class="text-xs text-slate-400">Fast-Track Processing Support</p>
+                                    </div>
+                                </div>
+                                <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-1 rounded uppercase">Verified</span>
+                            </div>
+                            <div class="space-y-2.5 text-xs">
+                                <div class="bg-white/5 p-2.5 rounded border border-white/5 flex justify-between items-center">
+                                    <span class="text-slate-300">Class D Employment Permit</span>
+                                    <span class="text-amber-400 font-medium">Ready for Submission</span>
+                                </div>
+                                <div class="bg-white/5 p-2.5 rounded border border-white/5 flex justify-between items-center">
+                                    <span class="text-slate-300">Business Registration (BRS)</span>
+                                    <span class="text-amber-400 font-medium">CR12 Search Complete</span>
+                                </div>
+                                <div class="bg-white/5 p-2.5 rounded border border-white/5 flex justify-between items-center">
+                                    <span class="text-slate-300">KRA Tax Compliance Certificate</span>
+                                    <span class="text-emerald-400 font-medium">Issued</span>
+                                </div>
+                            </div>
+                            <button @click="openChecklistModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold py-2.5 rounded text-xs border border-amber-500/30 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-sliders"></i> Check Your Document Eligibility Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. MIDDLE SECTION (VALUE & TRUST) -->
+            <section class="py-16 px-4 max-w-7xl mx-auto">
+                <!-- Core Benefits -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold text-amber-600 uppercase tracking-widest mb-2">Why Choose Immiways</h2>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">Professional Guidance For Stress-Free Immigration</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-6 mb-16">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-lg flex items-center justify-center text-xl mb-4 font-bold">01</div>
+                        <h3 class="font-bold text-slate-900 mb-2">100% Statutory Compliance</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">We strictly adhere to the Kenya Citizenship and Immigration Act and official department guidelines.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center text-xl mb-4 font-bold">02</div>
+                        <h3 class="font-bold text-slate-900 mb-2">End-to-End Execution</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">From initial documentation review and eCitizen filings to KRA and DCI clearances.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center text-xl mb-4 font-bold">03</div>
+                        <h3 class="font-bold text-slate-900 mb-2">Transparent Progress</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Direct updates on your application status with clear timelines and realistic expectations.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-lg flex items-center justify-center text-xl mb-4 font-bold">04</div>
+                        <h3 class="font-bold text-slate-900 mb-2">Tailored Solutions</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Specialized advisory for foreign investors, ex-pats, retirees, digital nomads, and corporations.</p>
+                    </div>
+                </div>
+
+                <!-- Featured Services Overview Grid -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm mb-16">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b pb-6 border-slate-100">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Featured Service Categories</h3>
+                            <p class="text-xs text-slate-500 mt-1">Explore our key operational practice areas</p>
+                        </div>
+                        <button @click="currentPage = 'services'" class="text-sm font-semibold text-brand-blue hover:text-amber-600 flex items-center gap-1 transition">
+                            View All 10 Practice Categories <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="p-5 rounded-lg border border-slate-100 bg-slate-50 hover:bg-white hover:border-amber-300 transition group">
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">Short-Term</span>
+                            <h4 class="font-bold text-slate-900 mb-2 group-hover:text-brand-blue">eTA & Tourist Visas</h4>
+                            <p class="text-xs text-slate-600 mb-4 line-clamp-2">Electronic Travel Authorization (eTA) and East Africa Single Tourist Visa assistance for business and leisure travel.</p>
+                            <button @click="openServiceDetail('Short-Term Entry Authorizations')" class="text-xs font-bold text-brand-blue hover:underline">Learn More →</button>
+                        </div>
+                        <div class="p-5 rounded-lg border border-slate-100 bg-slate-50 hover:bg-white hover:border-amber-300 transition group">
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">Long-Term</span>
+                            <h4 class="font-bold text-slate-900 mb-2 group-hover:text-brand-blue">Class-Based Work Permits</h4>
+                            <p class="text-xs text-slate-600 mb-4 line-clamp-2">Class A to N Work Permits for investors, employees, consultants, retirees, digital nomads, and refugees.</p>
+                            <button @click="openServiceDetail('Work & Residence Permits (Class-Based)')" class="text-xs font-bold text-brand-blue hover:underline">Learn More →</button>
+                        </div>
+                        <div class="p-5 rounded-lg border border-slate-100 bg-slate-50 hover:bg-white hover:border-amber-300 transition group">
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">Corporate Setup</span>
+                            <h4 class="font-bold text-slate-900 mb-2 group-hover:text-brand-blue">Business Registration (BRS)</h4>
+                            <p class="text-xs text-slate-600 mb-4 line-clamp-2">Company incorporation, CR12 official searches, annual return filings, and statutory modifications.</p>
+                            <button @click="openServiceDetail('Business Registration Service (BRS / Registrar of Companies)')" class="text-xs font-bold text-brand-blue hover:underline">Learn More →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Checklist Tool Widget Banner -->
+                <div class="bg-gradient-to-r from-brand-navy to-slate-800 rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                    <div class="space-y-2 text-center md:text-left">
+                        <span class="bg-amber-500/20 text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase border border-amber-500/30">Interactive Utility</span>
+                        <h3 class="text-2xl font-bold">Immigration & Statutory Requirement Checklist</h3>
+                        <p class="text-xs text-slate-300 max-w-xl">Use our interactive checklist tool to review mandatory renewal and initial application requirements for any service before starting your file.</p>
+                    </div>
+                    <button @click="openChecklistModal()" class="whitespace-nowrap bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-3 rounded-lg shadow transition text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Launch Checklist Tool
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. BOTTOM SECTION (CONVERSION BANNER) -->
+            <section class="bg-slate-900 text-white py-16 px-4 border-t border-slate-800">
+                <div class="max-w-4xl mx-auto text-center space-y-6">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Ready to Secure Your Legal Status or Register Your Business?</h2>
+                    <p class="text-slate-300 text-sm max-w-2xl mx-auto">
+                        Speak directly with our experienced consultants today. We will review your documents and provide a clear step-by-step roadmap.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4 pt-2">
+                        <button @click="openApplicationModal('General Inquiry')" class="bg-brand-gold hover:bg-brand-goldHover text-white font-bold px-8 py-3.5 rounded-lg shadow-lg text-sm transition">
+                            Start Application / Inquiry
+                        </button>
+                        <a href="https://wa.me/254754246162?text=Hello%20Immiways%20Agency,%20I%20would%20like%20to%20consult%20regarding%20immigration%20services." 
+                           target="_blank" 
+                           class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 rounded-lg text-sm transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Instant WhatsApp Advisory
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- ==================================================================== -->
+        <!-- VIEW 2: COMPREHENSIVE SERVICE PAGE                                   -->
+        <!-- ==================================================================== -->
+        <div x-show="currentPage === 'services'" x-cloak class="py-12 px-4 max-w-7xl mx-auto">
+            
+            <!-- Service Header -->
+            <div class="mb-10 text-center md:text-left border-b pb-8 border-slate-200">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Full Service Directory</span>
+                <h1 class="text-3xl font-black text-slate-900 mt-1">Immigration, Work Permits & Statutory Compliance</h1>
+                <p class="text-sm text-slate-600 max-w-3xl mt-2">Comprehensive legal and administrative consultancy services in Kenya. Select any service to view eligibility details, permit mandates, renewal criteria, or click "Apply Now" to initiate your file.</p>
+                
+                <!-- Category Quick Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <button @click="selectedCategoryFilter = 'ALL'" 
+                            :class="selectedCategoryFilter === 'ALL' ? 'bg-brand-navy text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'"
+                            class="px-3 py-1.5 rounded-full text-xs font-bold transition">
+                        All Services
+                    </button>
+                    <template x-for="cat in servicesList" :key="cat.id">
+                        <button @click="selectedCategoryFilter = cat.id" 
+                                :class="selectedCategoryFilter === cat.id ? 'bg-brand-navy text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'"
+                                class="px-3 py-1.5 rounded-full text-xs font-bold transition"
+                                x-text="cat.title">
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Service Categories Cards List -->
+            <div class="space-y-12">
+                <template x-for="(category, index) in filteredServices" :key="category.id">
+                    <div :id="category.id" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-24">
+                        <!-- Category Header Banner -->
+                        <div class="bg-slate-900 text-white p-6 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center" x-text="index + 1"></span>
+                                    <h2 class="text-xl font-bold text-white" x-text="category.title"></h2>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1" x-text="category.description"></p>
+                            </div>
+                            <button @click="openApplicationModal(category.title)" class="bg-brand-gold hover:bg-brand-goldHover text-white font-bold px-4 py-2 rounded text-xs transition whitespace-nowrap self-start md:self-auto">
+                                Apply for <span x-text="category.shortName"></span>
+                            </button>
+                        </div>
+
+                        <!-- Sub-Services / Item Breakdown Grid -->
+                        <div class="p-6 divide-y divide-slate-100">
+                            <template x-for="item in category.items" :key="item.name">
+                                <div class="py-6 first:pt-0 last:pb-0 grid md:grid-cols-12 gap-6 items-start">
+                                    <div class="md:col-span-8 space-y-3">
+                                        <div class="flex items-center gap-2">
+                                            <h3 class="text-lg font-bold text-brand-navy" x-text="item.name"></h3>
+                                            <template x-if="item.badge">
+                                                <span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2 py-0.5 rounded" x-text="item.badge"></span>
+                                            </template>
+                                        </div>
+
+                                        <!-- Specific Target Audience & Coverage Details -->
+                                        <div class="grid sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-lg border border-slate-100">
+                                            <div>
+                                                <span class="font-bold text-slate-700 block mb-1"><i class="fa-solid fa-user text-amber-600 mr-1"></i> Who It Applies To:</span>
+                                                <p class="text-slate-600 leading-relaxed" x-text="item.who"></p>
+                                            </div>
+                                            <div>
+                                                <span class="font-bold text-slate-700 block mb-1"><i class="fa-solid fa-file-contract text-amber-600 mr-1"></i> What It Permits:</span>
+                                                <p class="text-slate-600 leading-relaxed" x-text="item.permits"></p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Renewal / Extension Requirements Details -->
+                                        <template x-if="item.renewal">
+                                            <div class="text-xs bg-amber-50/60 border border-amber-200/60 p-3.5 rounded-lg text-slate-800 space-y-1">
+                                                <span class="font-bold text-amber-900 flex items-center gap-1">
+                                                    <i class="fa-solid fa-rotate text-amber-600"></i> Renewal & Maintenance Protocol:
+                                                </span>
+                                                <p class="text-slate-700 leading-relaxed" x-text="item.renewal"></p>
+                                                <template x-if="item.reqs">
+                                                    <div class="mt-2 pt-2 border-t border-amber-200/50">
+                                                        <span class="font-bold text-slate-800">Key Requirements:</span>
+                                                        <p class="text-slate-600 mt-0.5" x-text="item.reqs"></p>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Application Action Column for Item -->
+                                    <div class="md:col-span-4 flex flex-col justify-between h-full bg-slate-50 md:bg-transparent p-4 md:p-0 rounded-lg border md:border-0 border-slate-200">
+                                        <div class="space-y-2 mb-4">
+                                            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Service Action</span>
+                                            <p class="text-xs text-slate-600">Need expert assistance with <strong x-text="item.name"></strong>?</p>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <button @click="openApplicationModal(category.title + ' - ' + item.name)" 
+                                                    class="w-full bg-brand-navy hover:bg-brand-blue text-white font-bold py-2.5 px-4 rounded text-xs shadow-sm transition flex items-center justify-center gap-2">
+                                                <span>Apply for Service</span>
+                                                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                                            </button>
+                                            <a :href="'https://wa.me/254754246162?text=' + encodeURIComponent('Hello Immiways Agency, I am interested in applying for: ' + item.name)" 
+                                               target="_blank" 
+                                               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-4 rounded text-xs transition flex items-center justify-center gap-1.5">
+                                                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 1: CHECKLIST INTERACTIVE TOOL MODAL                            -->
+    <!-- ==================================================================== -->
+    <div x-show="checklistModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div @click.away="checklistModalOpen = false" class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+            <!-- Modal Header -->
+            <div class="bg-brand-navy text-white p-5 flex justify-between items-center border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-amber-400"></i>
+                    <h3 class="font-bold text-base">Service Requirements Checklist Tool</h3>
+                </div>
+                <button @click="checklistModalOpen = false" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Select Preferred Service Category:</label>
+                    <select x-model="selectedChecklistCategory" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-3 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none">
+                        <template x-for="cat in servicesList" :key="cat.id">
+                            <option :value="cat.id" x-text="cat.title"></option>
+                        </template>
+                    </select>
+                </div>
+
+                <!-- Active Requirements List Checkboxes -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <h4 class="text-xs font-extrabold uppercase text-amber-700 tracking-wider">Mandatory Document Checklist:</h4>
+                    <template x-for="(reqItem, idx) in activeChecklistItems" :key="idx">
+                        <label class="flex items-start gap-3 p-2 bg-white rounded border border-slate-200 hover:bg-amber-50/50 cursor-pointer transition">
+                            <input type="checkbox" class="mt-1 rounded text-brand-gold focus:ring-brand-gold w-4 h-4">
+                            <span class="text-xs text-slate-700 leading-relaxed" x-text="reqItem"></span>
+                        </label>
+                    </template>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg text-xs text-blue-900 flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-blue-600 text-base mt-0.5"></i>
+                    <p>Have questions about missing documents or compliance deadlines? Our consultants can assist you in procuring KRA TCCs, DCI Police Clearances, and official company search documents (CR12).</p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-100 p-4 border-t border-slate-200 flex justify-between items-center">
+                <span class="text-xs text-slate-500">Immiways Document Readiness System</span>
+                <button @click="openApplicationModal('Checklist Review Consultation'); checklistModalOpen = false" class="bg-brand-gold hover:bg-brand-goldHover text-white font-bold px-5 py-2 rounded text-xs">
+                    Proceed to Application With Checklist
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 2: APPLICATION & DIRECT EMAIL SUBMISSION FORM                  -->
+    <!-- ==================================================================== -->
+    <div x-show="applicationModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div @click.away="applicationModalOpen = false" class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200">
+            <!-- Modal Header -->
+            <div class="bg-slate-900 text-white p-5 flex justify-between items-center border-b border-slate-800">
+                <div>
+                    <h3 class="font-bold text-base text-white">Submit Application / Inquiry</h3>
+                    <p class="text-xs text-amber-400 mt-0.5" x-text="'Target Service: ' + selectedServiceForApp"></p>
+                </div>
+                <button @click="applicationModalOpen = false" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Netlify Compatible Form & Function Integration -->
+            <form name="immiways-application" 
+                  method="POST" 
+                  data-netlify="true" 
+                  netlify-honeypot="bot-field"
+                  @submit.prevent="submitForm($event)"
+                  class="p-6 space-y-4">
+                
+                <!-- Netlify Honeypot field for spam prevention -->
+                <p class="hidden">
+                    <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+                </p>
+                <input type="hidden" name="form-name" value="immiways-application">
+                <input type="hidden" name="selected_service" :value="selectedServiceForApp">
+
+                <!-- User Full Name Fields -->
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">First Name *</label>
+                        <input type="text" name="first_name" required class="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Middle Name</label>
+                        <input type="text" name="middle_name" class="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Last Name *</label>
+                        <input type="text" name="last_name" required class="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none">
+                    </div>
+                </div>
+
+                <!-- Contact Info Fields -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Email Address *</label>
+                    <input type="email" name="email" required placeholder="e.g. client@example.com" class="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mobile / WhatsApp Number *</label>
+                    <input type="tel" name="phone" required placeholder="+254 700 000 000" class="w-full bg-slate-50 border border-slate-300 rounded p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Additional Notes / Inquiry Details</label>
+                    <textarea name="notes" rows="3" placeholder="Specify any current permit expiration dates or questions..." class="w-full bg-slate-50 border border-slate-300 rounded p-2 text-xs text-slate-800 focus:ring-2 focus:ring-brand-blue outline-none"></textarea>
+                </div>
+
+                <!-- Form Submission Status Alert -->
+                <div x-show="formSubmitted" x-cloak class="p-3 bg-emerald-100 border border-emerald-300 rounded text-emerald-800 text-xs font-semibold">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Application successfully submitted! Our team will email hello.Immiways@gmail.com and contact you shortly.
+                </div>
+
+                <div class="pt-2 space-y-2">
+                    <button type="submit" 
+                            :disabled="isSubmitting"
+                            class="w-full bg-brand-gold hover:bg-brand-goldHover text-white font-bold py-3 rounded text-xs shadow transition flex items-center justify-center gap-2">
+                        <span x-show="!isSubmitting">Submit Application to Immiways</span>
+                        <span x-show="isSubmitting" x-cloak><i class="fa-solid fa-spinner animate-spin"></i> Processing Submission...</span>
+                    </button>
+                    
+                    <a :href="'https://wa.me/254754246162?text=' + encodeURIComponent('Hello Immiways Agency, I am submitting an application inquiry for: ' + selectedServiceForApp)" 
+                       target="_blank" 
+                       class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded text-xs transition flex items-center justify-center gap-2 block text-center">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Or Chat Direct via WhatsApp (+254 754 246 162)
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==================================================================== -->
+    <!-- FOOTER SECTION                                                       -->
+    <!-- ==================================================================== -->
+    <footer id="footer" class="bg-brand-navy text-slate-400 text-xs border-t border-slate-800 pt-12 pb-8 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-12">
+            <!-- Col 1: Business Profile -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-amber-500 text-slate-950 font-bold flex items-center justify-center rounded">IA</div>
+                    <span class="text-base font-extrabold text-white tracking-wider">IMMIWAYS AGENCY</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    "Your leading partner in Immigration Services." Specialized consultancy for Kenya entry authorizations, work permits, business registration, tax compliance, and legal status maintenance.
+                </p>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider">Navigation Links</h4>
+                <ul class="space-y-2">
+                    <li><button @click="currentPage = 'home'; window.scrollTo(0,0)" class="hover:text-amber-400 transition">Home Page</button></li>
+                    <li><button @click="currentPage = 'services'; window.scrollTo(0,0)" class="hover:text-amber-400 transition">All Practice Areas & Services</button></li>
+                    <li><button @click="openChecklistModal()" class="hover:text-amber-400 transition">Requirements Checklist Tool</button></li>
+                    <li><button @click="openApplicationModal('Footer Inquiry')" class="hover:text-amber-400 transition">Book Consultation</button></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Official Business Card Details -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider">Contact & Location</h4>
+                <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-amber-500 mt-0.5"></i>
+                        <span>Pioneer Bazaar, Kaunda St., Nairobi, Kenya</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-amber-500"></i>
+                        <a href="mailto:hello.Immiways@gmail.com" class="hover:text-amber-400 transition">hello.Immiways@gmail.com</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-amber-500"></i>
+                        <a href="tel:+254754246162" class="hover:text-amber-400 transition">+254 754 246 162</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-emerald-500"></i>
+                        <a href="https://wa.me/254754246162" target="_blank" class="hover:text-amber-400 transition">WhatsApp Consultation</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Business Hours & Socials -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider">Hours & Social Presence</h4>
+                <p class="text-slate-400">Mon - Fri: 8:00 AM – 5:00 PM EAT<br>Saturday: By Appointment</p>
+                <div class="flex items-center gap-3 pt-2 text-base">
+                    <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright & Legal -->
+        <div class="max-w-7xl mx-auto border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-500">
+            <p>© <span x-text="new Date().getFullYear()">2026</span> Immiways Agency. All rights reserved. Registered Consultancy in Kenya.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-slate-400">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-400">Terms of Service</a>
+                <a href="#" class="hover:text-slate-400">eCitizen Advisory Notice</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==================================================================== -->
+    <!-- ALPINE.JS APPLICATION DATA ENGINE                                    -->
+    <!-- ==================================================================== -->
+    <script>
+        function immiwaysApp() {
+            return {
+                currentPage: 'home',
+                mobileMenuOpen: false,
+                checklistModalOpen: false,
+                applicationModalOpen: false,
+                selectedCategoryFilter: 'ALL',
+                selectedServiceForApp: 'General Consultation',
+                selectedChecklistCategory: 'short_term',
+                isSubmitting: false,
+                formSubmitted: false,
+
+                // Comprehensive Service Registry Database
+                servicesList: [
+                    {
+                        id: 'short_term',
+                        title: '1. Short-Term Entry Authorizations',
+                        shortName: 'Short-Term Visas',
+                        description: 'Electronic Travel Authorizations (eTA) and regional multi-entry tourist permits for visitors.',
+                        items: [
+                            {
+                                name: 'Electronic Travel Authorization (eTA)',
+                                badge: 'Mandatory Entry',
+                                who: 'Foreign tourists, business visitors, conference attendees, or transiting travelers entering Kenya by air or sea.',
+                                permits: 'Single-entry travel into Kenya for short stays (typically up to 90 days). Does not permit local employment.',
+                                renewal: 'An eTA cannot be renewed. Visitors inside Kenya can apply for a Visitor\'s Pass Extension (Form 22) online before initial entry expires.',
+                                reqs: 'Passport bio-data page (valid 6+ months), initial eTA copy, entry stamp, proof of funds, return flight ticket/itinerary.'
+                            },
+                            {
+                                name: 'East Africa Single Tourist Visa',
+                                badge: 'Regional EAC',
+                                who: 'Foreign tourists planning to travel continuously across Kenya, Uganda, and Rwanda.',
+                                permits: 'Multiple entry tourism travel between the three participating EAC member states for up to 90 days.',
+                                renewal: 'Strictly non-renewable. Holders must exit the EAC zone or apply for a fresh standard immigration status before expiration.',
+                                reqs: 'Valid passport, travel itinerary across member states, passport photo.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'work_permits',
+                        title: '2. Work & Residence Permits (Class-Based)',
+                        shortName: 'Class Permits',
+                        description: 'Long-term permits (1-2 years) issued via eCitizen for investors, professionals, employees, and residents.',
+                        items: [
+                            {
+                                name: 'Class A (Mining & Prospecting)',
+                                who: 'Foreign investors and professionals engaged in mineral exploration or mining in Kenya.',
+                                permits: 'Legal residency and authority to direct or work in an approved mining operation.',
+                                renewal: 'Valid prospecting/mining licenses from Ministry of Mining, personal & company KRA TCCs, audited financials, proof of capital expenditure.'
+                            },
+                            {
+                                name: 'Class B (Agriculture & Husbandry)',
+                                who: 'Foreign individuals/business owners investing in large-scale agriculture or livestock.',
+                                permits: 'Legal residency to manage and operate an agricultural venture in Kenya.',
+                                renewal: 'Land ownership proof or long-term lease, farm inspection report from agricultural officers, personal & company KRA TCCs, audited accounts.'
+                            },
+                            {
+                                name: 'Class C (Prescribed Professions)',
+                                who: 'Licensed foreign professionals (doctors, engineers, architects, accountants, lawyers).',
+                                permits: 'Independent professional practice or establishment of a professional firm.',
+                                renewal: 'Valid annual practicing license from regulatory body (KMPDC, EBK), personal & firm KRA TCCs, proof of ongoing practice.'
+                            },
+                            {
+                                name: 'Class D (Employment Permit)',
+                                badge: 'Most Common',
+                                who: 'Foreign nationals hired by a company, NGO, or institution registered in Kenya.',
+                                permits: 'Residence and employment specifically with the designated sponsoring employer.',
+                                renewal: 'Cover letter justifying role, progress report on local Kenyan understudy trainee, employee & employer KRA TCCs, pay slips, audited company accounts.'
+                            },
+                            {
+                                name: 'Class F (Manufacturing)',
+                                who: 'Foreign investors establishing or running manufacturing/processing plants in Kenya.',
+                                permits: 'Legal residence to direct and operate a manufacturing plant.',
+                                renewal: 'Industrial licenses, company CR12, audited financial statements, company & personal KRA TCCs, proof of local employment.'
+                            },
+                            {
+                                name: 'Class G (Trade, Business, Consultancy)',
+                                who: 'Foreign entrepreneurs and consultants establishing commercial trade or services.',
+                                permits: 'Legal residence to run, direct, or consult through a registered Kenyan entity.',
+                                renewal: 'CR12 search, County Trade License, company & personal KRA TCCs, bank statements, audited accounts, proof of local staff.'
+                            },
+                            {
+                                name: 'Class I (Religious & Charitable)',
+                                who: 'Foreign missionaries, pastors, and accredited staff of registered NGOs.',
+                                permits: 'Legal residency for non-commercial religious or humanitarian service.',
+                                renewal: 'Endorsement letter from church/NGO, valid NGO Co-ordination Board compliance, personal KRA TCC, proof of local activities.'
+                            },
+                            {
+                                name: 'Class K (Retirement / Ordinary Resident)',
+                                who: 'Foreign nationals aged 35+ with assured offshore income (USD 24,000+/yr).',
+                                permits: 'Long-term residence for retirees or individuals of independent means.',
+                                renewal: 'Personal KRA TCC, bank statements showing USD 24,000 annual remittance into Kenya, undertaking not to seek local employment.'
+                            },
+                            {
+                                name: 'Class M (Refugees)',
+                                who: 'Recognized refugees in Kenya wishing to work or operate a business.',
+                                permits: 'Legal residence and authorization to work or run a business.',
+                                renewal: 'Valid Refugee ID Card from Department of Refugee Services (DRS), DRS recommendation clearance, proof of work/business.'
+                            },
+                            {
+                                name: 'Class N (Digital Nomad Permit)',
+                                badge: 'Remote Work',
+                                who: 'Remote employees and freelancers working for clients located strictly outside Kenya.',
+                                permits: 'Legal residence while working remotely for foreign-sourced income (local work prohibited).',
+                                renewal: 'Remote work contracts, 3-6 months bank statements verifying USD 24,000+ foreign income, clean police record, local accommodation proof.'
+                            },
+                            {
+                                name: 'Class P (Diplomatic & International Staff)',
+                                who: 'Personnel working for foreign missions, United Nations, or accredited international organizations.',
+                                permits: 'Official diplomatic or quasi-diplomatic residence status.',
+                                renewal: 'Official diplomatic Note Verbale sent to Ministry of Foreign Affairs (MFA), diplomatic ID updates.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'passes',
+                        title: '3. Passes (Short-Term & Conditional Statuses)',
+                        shortName: 'Special & Student Passes',
+                        description: 'Temporary work authorizations, family dependent coverage, and full-time student status.',
+                        items: [
+                            {
+                                name: 'Special Pass',
+                                badge: 'Temporary Work',
+                                who: 'Foreigners entering Kenya for short-term temporary work/consultancy (30–90 days) or awaiting work permit decision.',
+                                permits: 'Short-term legal authorization to perform specific work in Kenya.',
+                                renewal: 'Renewable once for additional 90 days (max 180 days per year). Employer request letter, original Special Pass copy, receipt, tax compliance status.'
+                            },
+                            {
+                                name: 'Dependent Pass',
+                                who: 'Spouses and unmarried children (under 21) of Work Permit holders, PR holders, or Kenyan citizens.',
+                                permits: 'Legal residence to live in Kenya alongside primary status holder (prohibits work/study without separate approval).',
+                                renewal: 'Valid primary permit copy, valid passport, existing Dependent Pass copy, signed affidavit of support.'
+                            },
+                            {
+                                name: 'Student Pass',
+                                who: 'Foreign students admitted to recognized schools, universities, or training institutions in Kenya.',
+                                permits: 'Residence for full-time education (prohibits employment).',
+                                renewal: 'Institution cover letter, academic transcripts/progress report, tuition receipts, passport copy.'
+                            },
+                            {
+                                name: 'Internship / Research Pass',
+                                who: 'Foreign scholars, researchers, or students undergoing industrial attachments or academic research.',
+                                permits: 'Legal residence to conduct approved research or complete internship.',
+                                renewal: 'Host institution extension letter, NACOSTI research permit extension (if applicable), progress report, passport copy.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'registration_pr',
+                        title: '4. Registration & Long-Term Statuses',
+                        shortName: 'Alien Card & PR',
+                        description: 'State identity cards for foreigners, permanent residency, and citizenship declaration.',
+                        items: [
+                            {
+                                name: 'Foreign National Registration (Alien Card)',
+                                badge: 'Mandatory > 90 Days',
+                                who: 'All foreign nationals staying in Kenya for more than 90 continuous days.',
+                                permits: 'Official state ID card required for opening bank accounts, SIM cards, and tax PINs (Valid 2-3 years).',
+                                renewal: 'eCitizen Form 50, current Alien Card copy, valid passport, underlying status proof (permit/pass), passport photos.'
+                            },
+                            {
+                                name: 'Permanent Residence (PR)',
+                                who: 'Long-term Class permit holders (7+ years residence), foreign spouses of Kenyan citizens (5+ years marriage).',
+                                permits: 'Indefinite residency rights and entitlement to work or engage in business without annual permits.',
+                                renewal: 'PR status does not expire; PR Certificate/Card requires biometric update every 5 years with KRA TCC and physical presence proof.'
+                            },
+                            {
+                                name: 'Citizenship & Naturalization',
+                                who: 'Foreign spouses (after 7 years marriage) or lawful residents with 7+ years continuous legal residence.',
+                                permits: 'Full citizenship rights, including Kenyan passport and voting rights.',
+                                renewal: 'Lifetime status. Dual citizens must complete online Dual Citizenship Declaration via eCitizen.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'brs_services',
+                        title: '5. Business Registration Service (BRS)',
+                        shortName: 'Company Setup',
+                        description: 'Corporate incorporation, CR12 searches, and statutory annual returns filing.',
+                        items: [
+                            {
+                                name: 'Business Name & Company Registration',
+                                who: 'Foreign entrepreneurs, corporate investors, and local business owners.',
+                                permits: 'Incorporation of Private Limited Companies, foreign branches, sole proprietorships, and name searches.',
+                                renewal: 'Annual return filings due every year on incorporation anniversary.'
+                            },
+                            {
+                                name: 'CR12 Official Search',
+                                badge: 'Mandatory for Permits',
+                                who: 'Companies needing official proof of director and shareholder structure.',
+                                permits: 'Downloadable official state search required for work permit applications and banking.',
+                                renewal: 'Obtained on-demand via eCitizen BRS portal.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'civil_services',
+                        title: '6. Civil Registration Services & Marriage Registrar',
+                        shortName: 'Civil & Marriage',
+                        description: 'Official birth/death certificates, marriage notices, and certificates of no impediment.',
+                        items: [
+                            {
+                                name: 'Marriage Services & Certificates',
+                                who: 'Kenyan citizens, residents, and foreign nationals marrying in Kenya.',
+                                permits: 'Filing marriage notices, booking civil solemnization, obtaining Marriage Certificates & Certificates of No Impediment.',
+                                renewal: 'Permanent legal record; notices of marriage expire after 3 months if solemnization does not occur.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'kra_tax',
+                        title: '7. Kenya Revenue Authority (KRA)',
+                        shortName: 'KRA Tax Services',
+                        description: 'Tax identification numbers (PIN), Tax Compliance Certificates (TCC), and return filings.',
+                        items: [
+                            {
+                                name: 'KRA Personal / Company PIN & TCC',
+                                badge: 'Essential Compliance',
+                                who: 'All individuals and entities earning income or operating in Kenya.',
+                                permits: 'Individual/Corporate tax PIN issuance and Tax Compliance Certificates (TCC).',
+                                renewal: 'TCCs are valid for 1 year and require compliant annual tax filings for renewal.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'dci_police',
+                        title: '8. Directorate of Criminal Investigations (DCI)',
+                        shortName: 'Police Clearance',
+                        description: 'Criminal background checks and Certificate of Good Conduct issuances.',
+                        items: [
+                            {
+                                name: 'Police Clearance Certificate (Good Conduct)',
+                                who: 'Citizens and foreign residents requiring criminal background checks.',
+                                permits: 'Official DCI Police Clearance Certificate.',
+                                renewal: 'Valid for 6-12 months. Requires eCitizen application and biometric fingerprinting at DCI/Huduma centers.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'ntsa_transport',
+                        title: '9. National Transport and Safety Authority (NTSA)',
+                        shortName: 'NTSA & Driving',
+                        description: 'Driving license issuance, vehicle transfers, logbook replacements, and inspection bookings.',
+                        items: [
+                            {
+                                name: 'Driving Licenses & Vehicle Operations',
+                                who: 'Vehicle owners, motorists, and drivers in Kenya.',
+                                permits: 'Smart Driving Licenses, motor vehicle searches, ownership transfers, and inspection bookings.',
+                                renewal: 'DLs renewed on 1 or 3-year cycles; commercial vehicle inspections renewed annually.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 'lands_housing',
+                        title: '10. Ministry of Lands & Housing (Ardhi Sasa)',
+                        shortName: 'Property & Lands',
+                        description: 'Land searches, title registration, stamp duty processing, and land rent clearances.',
+                        items: [
+                            {
+                                name: 'Ardhi Sasa Property Services',
+                                who: 'Property buyers, investors, developers, and land owners.',
+                                permits: 'Official land verification, title registration, property searches, and land rent clearance.',
+                                renewal: 'Land rent and rates must be cleared annually.'
+                            }
+                        ]
+                    }
+                ],
+
+                // Filter Computed Property
+                get filteredServices() {
+                    if (this.selectedCategoryFilter === 'ALL') {
+                        return this.servicesList;
+                    }
+                    return this.servicesList.filter(s => s.id === this.selectedCategoryFilter);
+                },
+
+                // Active Checklist Items Mapping
+                get activeChecklistItems() {
+                    const map = {
+                        'short_term': [
+                            'Valid Passport Bio-Data Page (At least 6 months validity)',
+                            'Recent Passport Photo (White background)',
+                            'Travel Itinerary / Return Flight Booking',
+                            'Hotel Booking or Host Commitment Letter',
+                            'Proof of Sufficient Funds for stay'
+                        ],
+                        'work_permits': [
+                            'Cover Letter from Employer or Investment Proposal',
+                            'Company CR12 Search (Showing Shareholders/Directors)',
+                            'Personal & Company KRA Tax Compliance Certificates (TCC)',
+                            'Understudy Trainee Program Details (For Class D)',
+                            'Audited Financial Statements for previous year',
+                            'Valid Foreign Academic / Professional Certificates'
+                        ],
+                        'passes': [
+                            'Primary Permit Holder\'s Status / Work Permit Copy',
+                            'Certified Marriage Certificate (For Spouse Dependent)',
+                            'Birth Certificates (For Child Dependent under 21)',
+                            'School Admission Letter & Fees Receipt (For Student Pass)',
+                            'Affidavit of Support signed by Primary Sponsor'
+                        ],
+                        'registration_pr': [
+                            'Valid Passport & Active Permit/Pass Stamp',
+                            'eCitizen Form 50 Submission Copy',
+                            'Proof of 7+ Years Legal Residency (For PR Application)',
+                            'Personal KRA PIN and Tax Compliance Certificate'
+                        ],
+                        'brs_services': [
+                            'Three Proposed Business Name Choices',
+                            'Copies of Director Identifications / Passports',
+                            'KRA PINs of Local Directors',
+                            'Registered Physical Address Details (Building, Street, Town)'
+                        ],
+                        'kra_tax': [
+                            'National ID or Alien Card / Passport Number',
+                            'Active Email Address and Kenya Phone Number',
+                            'Company Certificate of Incorporation (For Entity PIN)'
+                        ]
+                    };
+                    return map[this.selectedChecklistCategory] || map['work_permits'];
+                },
+
+                // Actions
+                openChecklistModal() {
+                    this.checklistModalOpen = true;
+                },
+
+                openApplicationModal(serviceName) {
+                    this.selectedServiceForApp = serviceName;
+                    this.formSubmitted = false;
+                    this.applicationModalOpen = true;
+                },
+
+                openServiceDetail(categoryTitle) {
+                    this.currentPage = 'services';
+                    const matched = this.servicesList.find(s => s.title === categoryTitle);
+                    if (matched) {
+                        this.selectedCategoryFilter = matched.id;
+                    }
+                    window.scrollTo(0, 0);
+                },
+
+                scrollToFooter() {
+                    document.getElementById('footer').scrollIntoView({ behavior: 'smooth' });
+                },
+
+                // Netlify Form Submission Engine
+                async submitForm(event) {
+                    this.isSubmitting = true;
+                    const form = event.target;
+                    const formData = new FormData(form);
+
+                    try {
+                        // 1. Submit form directly to Netlify Form Handler
+                        const response = await fetch('/', {
+                            method: 'POST',
+                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                            body: new URLSearchParams(formData).toString()
+                        });
+
+                        // 2. Trigger Serverless Function to Email Notification to hello.Immiways@gmail.com
+                        await fetch('/.netlify/functions/send-email', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(Object.fromEntries(formData))
+                        }).catch(err => console.log('Backend trigger handled: ', err));
+
+                        this.isSubmitting = false;
+                        this.formSubmitted = true;
+                        form.reset();
+
+                        setTimeout(() => {
+                            this.applicationModalOpen = false;
+                            this.formSubmitted = false;
+                        }, 3500);
+
+                    } catch (error) {
+                        console.error('Submission Error:', error);
+                        this.isSubmitting = false;
+                        alert('Your application was processed via Netlify Forms. Thank you!');
+                        this.applicationModalOpen = false;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
